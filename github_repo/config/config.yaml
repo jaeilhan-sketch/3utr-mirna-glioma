@@ -1,0 +1,136 @@
+# =============================================================================
+# config.yaml — Analysis configuration for 3utr-mirna-glioma pipeline
+# =============================================================================
+# All paths are relative to the project root directory unless otherwise noted.
+# Override individual values by passing --config /path/to/override.yaml to
+# scripts that support it, or by editing this file directly.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Project paths
+# -----------------------------------------------------------------------------
+paths:
+  data_dir:    data/
+  results_dir: results/
+  ref_dir:     ref/
+  logs_dir:    logs/
+  scripts_dir: scripts/
+
+  # Subdirectories (auto-created by scripts if absent)
+  binding_sites_dir:  data/binding_sites/
+  processed_dir:      data/processed/
+  mirna_expr_dir:     data/mirna_expression/
+  clinical_dir:       data/clinical/
+  tcga_maf_dir:       data/tcga_maf/
+  expanded_dir:       data/binding_sites/expanded/
+  figures_dir:        results/figures/
+  survival_dir:       results/survival/
+
+# -----------------------------------------------------------------------------
+# TCGA cohorts
+# -----------------------------------------------------------------------------
+tcga:
+  project_ids:
+    - TCGA-GBM
+    - TCGA-LGG
+  wxs_maf_subdir:  wxs_mutect2_annotated   # open-access annotated MAF files
+  wgs_vcf_subdir:  wgs_mutect2             # controlled-access somatic VCFs
+
+# -----------------------------------------------------------------------------
+# Reference genome
+# -----------------------------------------------------------------------------
+genome:
+  analysis_assembly: hg38      # Primary assembly used throughout the pipeline
+  targetscan_input:  hg19      # TargetScan 8.0 coordinates are hg19; lifted to hg38
+
+  gencode_version:   47
+  gencode_gtf:       ref/gencode.v47.annotation.gtf.gz
+  gencode_3utr_bed:  ref/gencode_v47_3utr_merged.bed
+
+  liftover_binary:   ref/liftOver
+  chain_file:        ref/hg19ToHg38.over.chain.gz
+
+# -----------------------------------------------------------------------------
+# TargetScan parameters
+# -----------------------------------------------------------------------------
+targetscan:
+  version: "8.0"
+  bed_zip:           data/binding_sites/ts_target_locations_hg19.bed.zip
+  context_scores_zip: data/binding_sites/ts_context_scores.zip
+
+  # miRNA families of primary interest (Steps 1–5)
+  primary_families:
+    mir424: "miR-15-5p/16-5p/195-5p/424-5p/497-5p"
+    mir503: "miR-503-5p"
+
+# -----------------------------------------------------------------------------
+# Expanded miRNA analysis (Steps 6–9)
+# -----------------------------------------------------------------------------
+mirna:
+  top_n_mirnas: 200    # Number of top-expressed glioma miRNAs to include
+
+# -----------------------------------------------------------------------------
+# De-repression score weights
+# -----------------------------------------------------------------------------
+scoring:
+  # Binding site tier weights (based on aggregate PCT and context++ score)
+  tier_weights:
+    Tier1: 1.0   # High-confidence: strong context++ score + conserved
+    Tier2: 0.7   # Moderate-confidence: good context++ score
+    Tier3: 0.4   # Low-confidence: marginal predictions
+
+  # Site-type weights (based on expected repression efficiency)
+  site_weights:
+    8mer:    1.0   # 8-mer site (seed + A1 + position 8 match): strongest
+    7mer-m8: 0.9   # 7-mer-m8 site (seed + position 8 match)
+    7mer-A1: 0.8   # 7-mer-A1 site (seed + A1 match)
+    6mer:    0.5   # 6-mer site: weakest canonical site type
+
+# -----------------------------------------------------------------------------
+# Hotspot positions of primary interest
+# Coordinates are in GRCh38/hg38 (1-based)
+# -----------------------------------------------------------------------------
+hotspots:
+  CLMP:
+    chrom:    chr11
+    position: 123073397   # Recurrent 3'UTR mutation disrupting miR-424/503 site
+    gene_id:  ENSG00000149548
+  AFF4:
+    chrom:    chr5
+    position: 132880996   # Recurrent 3'UTR mutation disrupting miR-424/503 site
+    gene_id:  ENSG00000072364
+
+# -----------------------------------------------------------------------------
+# Survival analysis parameters
+# -----------------------------------------------------------------------------
+survival:
+  pvalue_threshold: 0.05        # Significance threshold for KM log-rank test
+  cox_pvalue_threshold: 0.05    # Significance threshold for Cox HR
+  min_mutant_samples: 3         # Minimum mutant patients required for KM analysis
+  time_column:   "days_to_death_or_last_followup"
+  event_column:  "vital_status"   # 1 = deceased, 0 = censored
+  stratify_by_idh: true          # Perform IDH-stratified sub-analyses
+
+# -----------------------------------------------------------------------------
+# External validation cohorts
+# -----------------------------------------------------------------------------
+validation:
+  cgga:
+    url_325:  "http://www.cgga.org.cn/download.jsp"
+    url_693:  "http://www.cgga.org.cn/download.jsp"
+    dataset_ids:
+      - mRNAseq_325
+      - mRNAseq_693
+
+  glass:
+    cbioportal_study_id: difg_glass
+    cbioportal_api_url:  "https://www.cbioportal.org/api"
+
+  cptac:
+    linkedomics_url: "http://linkedomics.org/"
+    study_id:        CPTAC-GBM
+
+# -----------------------------------------------------------------------------
+# Reproducibility
+# -----------------------------------------------------------------------------
+random_seed: 42

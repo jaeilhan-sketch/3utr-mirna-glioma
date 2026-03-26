@@ -1,0 +1,5 @@
+Cohort	GBM_n	LGG_n	Total_n	Median_age_GBM	IDH_WT_pct_GBM	MGMT_methylation_pct	Median_OS_GBM_days	Data_type
+TCGA	617	514	1131	58	~85%	~45%	~370	WXS+WGS+RNA-seq
+CGGA	~200	~818	1018	45	~30%	~40%	~420	mRNA-seq
+GLASS	~120	~209	329	56	~55%	N/A	~300	WGS+RNA-seq
+CPTAC	99	0	99	59	~90%	N/A	N/A	Proteomics+WGS

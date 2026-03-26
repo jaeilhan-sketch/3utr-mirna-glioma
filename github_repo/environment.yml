@@ -1,0 +1,20 @@
+name: mirna_3utr
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.9
+  - pandas>=1.5
+  - numpy>=1.23
+  - scipy>=1.9
+  - matplotlib>=3.6
+  - seaborn>=0.12
+  - lifelines>=0.27
+  - requests>=2.28
+  - openpyxl>=3.0
+  # bedtools must be installed separately (apt, Homebrew, or conda install -c bioconda bedtools)
+  # and available on $PATH, or installed into this environment with:
+  #   conda install -c bioconda bedtools
+  - pip:
+    - pybedtools  # Python interface to bedtools; requires bedtools on $PATH

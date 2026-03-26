@@ -1,0 +1,9 @@
+Gene	Cohort	n	Analysis	HR	CI_lower	CI_upper	p_value	IDH_adjusted	Significant
+CLMP	TCGA GBM (IDH-WT)	359	KM	N/A	N/A	N/A	0.047	No	Yes
+CLMP	TCGA GBM+LGG	917	KM	N/A	N/A	N/A	<0.0001	No	Yes
+CLMP	TCGA GBM	384	Cox	1.078	1.009	1.151	0.026	Yes	Yes
+CLMP	CGGA	1018	Expression diff	N/A	N/A	N/A	2.73e-7	No	Yes
+CLMP	GLASS	353	KM	N/A	N/A	N/A	0.035	No	Yes
+CLMP	GLASS	353	Cox	1.020	1.008	1.033	0.0018	Yes	Yes
+AFF4	TCGA GBM (Bevacizumab)	101	KM/Cox	2.87	1.34	6.14	0.0013	No	Yes
+AFF4	TCGA GBM+LGG	917	KM	N/A	N/A	N/A	0.0024	No	Yes

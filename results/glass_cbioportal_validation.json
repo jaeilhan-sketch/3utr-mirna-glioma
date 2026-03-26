@@ -1,0 +1,280 @@
+{
+  "run_date": "2026-03-26T19:57:54",
+  "api_base_url": "https://www.cbioportal.org/api",
+  "total_pass": 49,
+  "total_fail": 0,
+  "studies": {
+    "difg_glass": {
+      "label": "GLASS Consortium (Varn et al. Cell 2022 / Malta et al. Cancer Res. 2023)",
+      "checks": [
+        {
+          "label": "difg_glass: study endpoint reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass: publicStudy=True",
+          "status": "PASS",
+          "detail": "True"
+        },
+        {
+          "label": "difg_glass: readPermission=True",
+          "status": "PASS",
+          "detail": "True"
+        },
+        {
+          "label": "difg_glass: referenceGenome=hg19",
+          "status": "PASS",
+          "detail": "hg19"
+        },
+        {
+          "label": "difg_glass: sequencedSampleCount >= 629",
+          "status": "PASS",
+          "detail": "found 629"
+        },
+        {
+          "label": "difg_glass: mrnaRnaSeqSampleCount >= 355",
+          "status": "PASS",
+          "detail": "found 355"
+        },
+        {
+          "label": "difg_glass: PMID 35649412 in metadata",
+          "status": "PASS",
+          "detail": "pmid field='35649412,38117484'"
+        },
+        {
+          "label": "difg_glass: PMID 38117484 in metadata",
+          "status": "PASS",
+          "detail": "pmid field='35649412,38117484'"
+        },
+        {
+          "label": "difg_glass: /molecular-profiles reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass: profile 'difg_glass_mutations' present, type=MUTATION_EXTENDED",
+          "status": "PASS",
+          "detail": "found=yes  type=MUTATION_EXTENDED"
+        },
+        {
+          "label": "difg_glass: profile 'difg_glass_cna' present, type=COPY_NUMBER_ALTERATION",
+          "status": "PASS",
+          "detail": "found=yes  type=COPY_NUMBER_ALTERATION"
+        },
+        {
+          "label": "difg_glass: profile 'difg_glass_rna_seq_mrna' present, type=MRNA_EXPRESSION",
+          "status": "PASS",
+          "detail": "found=yes  type=MRNA_EXPRESSION"
+        },
+        {
+          "label": "difg_glass: profile 'difg_glass_mrna_seq_tpm_all_sample_Zscores' present, type=MRNA_EXPRESSION",
+          "status": "PASS",
+          "detail": "found=yes  type=MRNA_EXPRESSION"
+        },
+        {
+          "label": "difg_glass: at least one MUTATION_EXTENDED profile exists",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "label": "difg_glass: /sample-lists reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass: sample list 'difg_glass_all' exists",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "label": "difg_glass: sample list 'difg_glass_sequenced' exists",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "label": "difg_glass: 'difg_glass_all' has >0 sample IDs",
+          "status": "PASS",
+          "detail": "n=693"
+        },
+        {
+          "label": "difg_glass: POST mutations/fetch for EGFR (Entrez 1956)",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass: EGFR mutations returned (>=1 record)",
+          "status": "PASS",
+          "detail": "records=5"
+        },
+        {
+          "label": "difg_glass: POST molecular-data/fetch mRNA for EGFR",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass: mRNA expression returned (>=1 row)",
+          "status": "PASS",
+          "detail": "rows=355"
+        },
+        {
+          "label": "difg_glass: clinical patients accessible (>=1 record)",
+          "status": "PASS",
+          "detail": "HTTP 200  records=5"
+        },
+        {
+          "label": "difg_glass: clinical samples accessible (>=1 record)",
+          "status": "PASS",
+          "detail": "HTTP 200  records=5"
+        },
+        {
+          "label": "difg_glass: /clinical-data reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        }
+      ],
+      "summary": {
+        "pass": 25,
+        "fail": 0,
+        "total": 25
+      }
+    },
+    "difg_glass_2019": {
+      "label": "GLASS Consortium Nature 2019 (Barthel & Johnson et al.)",
+      "checks": [
+        {
+          "label": "difg_glass_2019: study endpoint reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass_2019: publicStudy=True",
+          "status": "PASS",
+          "detail": "True"
+        },
+        {
+          "label": "difg_glass_2019: readPermission=True",
+          "status": "PASS",
+          "detail": "True"
+        },
+        {
+          "label": "difg_glass_2019: referenceGenome=hg19",
+          "status": "PASS",
+          "detail": "hg19"
+        },
+        {
+          "label": "difg_glass_2019: sequencedSampleCount >= 444",
+          "status": "PASS",
+          "detail": "found 444"
+        },
+        {
+          "label": "difg_glass_2019: mrnaRnaSeqSampleCount >= 79",
+          "status": "PASS",
+          "detail": "found 79"
+        },
+        {
+          "label": "difg_glass_2019: PMID 31748746 in metadata",
+          "status": "PASS",
+          "detail": "pmid field='31748746'"
+        },
+        {
+          "label": "difg_glass_2019: /molecular-profiles reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass_2019: profile 'difg_glass_2019_mutations' present, type=MUTATION_EXTENDED",
+          "status": "PASS",
+          "detail": "found=yes  type=MUTATION_EXTENDED"
+        },
+        {
+          "label": "difg_glass_2019: profile 'difg_glass_2019_rna_seq_mrna' present, type=MRNA_EXPRESSION",
+          "status": "PASS",
+          "detail": "found=yes  type=MRNA_EXPRESSION"
+        },
+        {
+          "label": "difg_glass_2019: profile 'difg_glass_2019_rna_seq_mrna_median_all_sample_Zscores' present, type=MRNA_EXPRESSION",
+          "status": "PASS",
+          "detail": "found=yes  type=MRNA_EXPRESSION"
+        },
+        {
+          "label": "difg_glass_2019: profile 'difg_glass_2019_armlevel_cna' present, type=GENERIC_ASSAY",
+          "status": "PASS",
+          "detail": "found=yes  type=GENERIC_ASSAY"
+        },
+        {
+          "label": "difg_glass_2019: at least one MUTATION_EXTENDED profile exists",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "label": "difg_glass_2019: /sample-lists reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass_2019: sample list 'difg_glass_2019_all' exists",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "label": "difg_glass_2019: sample list 'difg_glass_2019_sequenced' exists",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "label": "difg_glass_2019: 'difg_glass_2019_all' has >0 sample IDs",
+          "status": "PASS",
+          "detail": "n=444"
+        },
+        {
+          "label": "difg_glass_2019: POST mutations/fetch for EGFR (Entrez 1956)",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass_2019: EGFR mutations returned (>=1 record)",
+          "status": "PASS",
+          "detail": "records=5"
+        },
+        {
+          "label": "difg_glass_2019: POST molecular-data/fetch mRNA for EGFR",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        },
+        {
+          "label": "difg_glass_2019: mRNA expression returned (>=1 row)",
+          "status": "PASS",
+          "detail": "rows=79"
+        },
+        {
+          "label": "difg_glass_2019: clinical patients accessible (>=1 record)",
+          "status": "PASS",
+          "detail": "HTTP 200  records=5"
+        },
+        {
+          "label": "difg_glass_2019: clinical samples accessible (>=1 record)",
+          "status": "PASS",
+          "detail": "HTTP 200  records=5"
+        },
+        {
+          "label": "difg_glass_2019: /clinical-data reachable",
+          "status": "PASS",
+          "detail": "HTTP 200"
+        }
+      ],
+      "summary": {
+        "pass": 24,
+        "fail": 0,
+        "total": 24
+      }
+    }
+  },
+  "notes": [
+    "allSampleCount=1 in /studies metadata is a cBioPortal API quirk; real counts are in sequencedSampleCount and mrnaRnaSeqSampleCount.",
+    "Both studies use reference genome hg19.",
+    "difg_glass: 329 patients, 629 WGS/WES sequenced samples (paired primary/recurrent), 355 RNA-seq samples. Imported 2026-01-16.",
+    "difg_glass_2019: 222 patients, 444 WGS/WES sequenced samples, 79 RNA-seq samples. Imported 2026-01-07.",
+    "Gene-level mutation and expression queries must use POST .../fetch endpoints."
+  ]
+}
