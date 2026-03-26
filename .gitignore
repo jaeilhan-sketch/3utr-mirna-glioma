@@ -1,0 +1,128 @@
+# =============================================================================
+# .gitignore — 3UTR_mutations_cancers project
+# =============================================================================
+# Large data files, controlled-access data, reference genomes, and intermediate
+# processed results are excluded. Figures, GLASS results, and source scripts
+# are retained for reproducibility and sharing.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# TCGA Controlled-Access Data — must never be committed (dbGaP agreement)
+# -----------------------------------------------------------------------------
+data/tcga_maf/wgs_mutect2/
+data/tcga_maf/wgs_mutect2_manifest.txt
+data/tcga_maf/gdc-token.txt
+data/tcga_maf/wxs_mutect2_annotated/
+data/tcga_maf/wxs_mutect2_annotated_manifest.txt
+
+# Raw RNA-seq (potentially subject to individual re-identification)
+data/tcga_rnaseq/
+
+# Files directly derived from controlled-access sources
+data/processed/*_wgs_*
+data/processed/*_controlled_*
+results/*_raw_mutations*
+results/*_patient_level*
+
+# Download logs (may expose GDC file UUIDs)
+logs/download_wgs_mutect2.log
+
+# -----------------------------------------------------------------------------
+# All raw and processed data (too large; some files are controlled-access)
+# -----------------------------------------------------------------------------
+data/
+
+# -----------------------------------------------------------------------------
+# Reference genome files (large binary/compressed assets)
+# -----------------------------------------------------------------------------
+ref/
+
+# -----------------------------------------------------------------------------
+# Log files
+# -----------------------------------------------------------------------------
+logs/*.log
+logs/**/*.log
+
+# -----------------------------------------------------------------------------
+# Python bytecode and cache
+# -----------------------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# -----------------------------------------------------------------------------
+# Environment and secret/credential files
+# -----------------------------------------------------------------------------
+.env
+.env.*
+*.env
+secrets.yaml
+secrets.yml
+gdc_token.txt
+gdc-user-token*.txt
+
+# -----------------------------------------------------------------------------
+# Processed results (large TSV files)
+# Exceptions for figures and GLASS outputs are listed below
+# -----------------------------------------------------------------------------
+results/expanded/*.tsv
+
+# -----------------------------------------------------------------------------
+# Compressed and archive data files
+# -----------------------------------------------------------------------------
+*.zip
+*.gz
+*.tar
+*.tar.gz
+*.tar.bz2
+*.bz2
+
+# -----------------------------------------------------------------------------
+# Large reference data within ref/ (belt-and-suspenders)
+# -----------------------------------------------------------------------------
+ref/*.gz
+ref/*.fa
+ref/*.fasta
+ref/*.2bit
+ref/*.chain.gz
+data/binding_sites/*.zip
+data/binding_sites/*.gz
+
+# -----------------------------------------------------------------------------
+# Temporary and cache files
+# -----------------------------------------------------------------------------
+*.tmp
+*.cache
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# =============================================================================
+# EXCEPTIONS — the following paths are explicitly tracked despite rules above
+# =============================================================================
+
+# Pipeline scripts
+!scripts/
+
+# Manuscript files
+!manuscript/
+
+# GitHub repository files (README, environment, config, docs)
+!github_repo/
+
+# Figures are acceptable to share (PNG and PDF only)
+!results/figures/
+!results/figures/**
+!results/expanded/*.png
+!results/expanded/*.pdf
+
+# GLASS validation outputs (open-access data, no PII)
+!results/glass/
+!results/glass/**
+!results/glass_cbioportal_validation.json
