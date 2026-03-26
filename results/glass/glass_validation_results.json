@@ -1,0 +1,86 @@
+{
+  "study_id": "difg_glass",
+  "mutations": {
+    "CLMP": {
+      "total_muts": 1,
+      "total_samples_mutated": 1,
+      "hotspot_muts": 0,
+      "hotspot_samples": []
+    },
+    "AFF4": {
+      "total_muts": 13,
+      "total_samples_mutated": 12,
+      "hotspot_muts": 0,
+      "hotspot_samples": []
+    }
+  },
+  "survival": {
+    "CLMP": {
+      "gene": "CLMP",
+      "n_total": 353,
+      "n_high": 176,
+      "n_low": 177,
+      "median_expr": 1.2726,
+      "logrank_p": 0.03521924556433691,
+      "high_median_os": 23.0,
+      "low_median_os": 31.0,
+      "cox_hr": 1.0202808970426571,
+      "cox_hr_lower": 1.0075186156509521,
+      "cox_hr_upper": 1.033204838798539,
+      "cox_p": 0.0017702781497037276,
+      "cox_n_cox": 353
+    },
+    "AFF4": {
+      "gene": "AFF4",
+      "n_total": 353,
+      "n_high": 176,
+      "n_low": 177,
+      "median_expr": 26.8893,
+      "logrank_p": 0.7248298764360579,
+      "high_median_os": 26.5,
+      "low_median_os": 25.0,
+      "cox_hr": 0.9987767005402803,
+      "cox_hr_lower": 0.9959398926941843,
+      "cox_hr_upper": 1.0016215886719586,
+      "cox_p": 0.3989678102149059,
+      "cox_n_cox": 353
+    }
+  },
+  "longitudinal": {
+    "CLMP": {
+      "gene": "CLMP",
+      "n_primary": 155,
+      "n_recurrent": 200,
+      "median_primary": 1.0923,
+      "median_recurrent": 1.3739,
+      "mw_stat": 14242.0,
+      "mw_pval": 0.18976578304544023,
+      "primary_vals": [
+        "Tumor Primary"
+      ],
+      "recurrent_vals": [
+        "First Recurrence",
+        "Second Recurrence",
+        "Third Recurrence"
+      ]
+    },
+    "AFF4": {
+      "gene": "AFF4",
+      "n_primary": 155,
+      "n_recurrent": 200,
+      "median_primary": 26.3829,
+      "median_recurrent": 29.9381,
+      "mw_stat": 15400.0,
+      "mw_pval": 0.9173640015802819,
+      "primary_vals": [
+        "Tumor Primary"
+      ],
+      "recurrent_vals": [
+        "First Recurrence",
+        "Second Recurrence",
+        "Third Recurrence"
+      ]
+    }
+  },
+  "expression": {}
+}
