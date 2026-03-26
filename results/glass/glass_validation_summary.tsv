@@ -1,0 +1,3 @@
+gene	mirna	tcga_hotspot_n	glass_study	glass_total_mutations	glass_samples_mutated	glass_hotspot_n	glass_km_p	glass_km_high_os	glass_km_low_os	glass_cox_hr	glass_cox_p	glass_longitudinal_p	glass_primary_expr	glass_recurrent_expr
+CLMP	hsa-miR-138-5p	17	difg_glass	1	1	0	0.03521924556433691	23.0	31.0	1.0202808970426571	0.0017702781497037276	0.18976578304544023	1.0923	1.3739
+AFF4	hsa-miR-34a-5p	31	difg_glass	13	12	0	0.7248298764360579	26.5	25.0	0.9987767005402803	0.3989678102149059	0.9173640015802819	26.3829	29.9381
